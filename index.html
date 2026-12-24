@@ -69,7 +69,7 @@ small {
 }
 
 details {
-  margin: 14px 0;
+  margin: 16px 0;
 }
 
 .content {
@@ -85,7 +85,7 @@ details {
 }
 
 .card h3 {
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.5;
 }
 
@@ -100,6 +100,7 @@ details {
 }
 
 iframe {
+  display: block;
   width: 100%;
   aspect-ratio: 16/9;
   border: none;
@@ -171,53 +172,27 @@ footer {
 
 <section id="lop12" hidden>
 
-<h2>Chương trình Hoá học 12</h2>
+  <h2>Chương trình Hoá học 12</h2>
 
-<details>
+  <p class="count" id="tongvideo"></p>
 
-<summary>
-  Chương 5. Pin điện và điện phân
-</summary>
-
-<div class="content">
-
-<details>
-
-<summary>
-  Bài 15. Thế điện cực và nguồn điện hoá học
-</summary>
-
-<p class="count" id="soluongvideo"></p>
-
-<div id="danhsachvideo"></div>
-
-<div class="card">
-  <h3>📚 Tài liệu lý thuyết</h3>
-  <p class="pending">Đang cập nhật</p>
-</div>
-
-<div class="card">
-  <h3>📝 Bài tập luyện tập</h3>
-  <p class="pending">Đang cập nhật</p>
-</div>
-
-</details>
-</div>
-</details>
+  <div id="danhsachchuong"></div>
 
 </section>
+
 </main>
 
 <footer>
   Giáo viên: Cô Ngọc<br>
   Designed &amp; Developed by Nguyễn Hoàng Gia Bảo<br>
-  © 2026 · Version 0.2.3
+  © 2026 · Version 0.2.4
 </footer>
 
 <script>
 
 function moLop12() {
   const lop = document.getElementById("lop12");
+
   lop.hidden = !lop.hidden;
 
   if (!lop.hidden) {
@@ -225,49 +200,119 @@ function moLop12() {
   }
 }
 
-const videos = [
-  {buoi: 1, id: "Rt9mzHUkSZU"},
-  {buoi: 2, id: "Zlye5rlrgxY"},
-  {buoi: 3, id: "Nq0B3WbZwFU"},
-  {buoi: 4, id: "yIAB5qIqi-Q"},
-  {buoi: 5, id: "GDNTAAFCq78"}
+// =================================
+// KHO VIDEO BÀI GIẢNG HOÁ HỌC 12
+// =================================
+
+const chuongTrinh = [
+
+  // CHƯƠNG 5
+
+  {
+    chuong: 5,
+    ten: "Pin điện và điện phân",
+
+    videos: [
+      "Rt9mzHUkSZU",
+      "Zlye5rlrgxY",
+      "Nq0B3WbZwFU",
+      "yIAB5qIqi-Q",
+      "GDNTAAFCq78"
+    ]
+  },
+
+  // CHƯƠNG 6
+
+  {
+    chuong: 6,
+    ten: "Đại cương về kim loại",
+
+    videos: [
+      "fUMd-KW0S7k",
+      "4bz8kvGVsuc",
+      "aBdl_4_aoOA",
+      "jOE1O0FEaOk"
+    ]
+  }
+
 ];
 
-const tenBai = "CHƯƠNG 5 - BÀI 1: THẾ ĐIỆN CỰC VÀ NGUỒN ĐIỆN HÓA HỌC";
+// =================================
+// TỰ ĐỘNG HIỂN THỊ SỐ LƯỢNG VIDEO
+// =================================
 
-document.getElementById("soluongvideo").textContent =
-  "🎬 " + videos.length + " video bài giảng";
+const tongVideo = chuongTrinh.reduce(
+  (tong, ch) => tong + ch.videos.length, 0
+);
 
-document.getElementById("danhsachvideo").innerHTML =
-  videos.map(video => `
+document.getElementById("tongvideo").textContent =
+  "📚 " + chuongTrinh.length + " chương · " +
+  tongVideo + " video bài giảng";
+
+// =================================
+// TỰ ĐỘNG TẠO DANH SÁCH CHƯƠNG
+// =================================
+
+document.getElementById("danhsachchuong").innerHTML =
+chuongTrinh.map(ch => `
+
+<details>
+
+  <summary>
+    Chương ${ch.chuong}. ${ch.ten}
+    <br>
+    <small>${ch.videos.length} buổi học</small>
+  </summary>
+
+  <div class="content">
+
+    ${ch.videos.map((id, index) => `
+
+      <div class="card">
+
+        <span class="session">
+          VIDEO BÀI GIẢNG
+        </span>
+
+        <h3>▶️ Buổi ${index + 1}</h3>
+
+        <p>Giáo viên: Cô Ngọc</p>
+
+        <iframe
+          loading="lazy"
+          src="https://www.youtube-nocookie.com/embed/${id}"
+          title="Hoá 12 - Chương ${ch.chuong} - Buổi ${index + 1}"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+
+        <a class="link"
+          href="https://www.youtube.com/watch?v=${id}"
+          target="_blank"
+          rel="noopener noreferrer">
+          Xem trên YouTube
+        </a>
+
+      </div>
+
+    `).join("")}
+
     <div class="card">
-
-      <span class="session">
-        VIDEO BÀI GIẢNG
-      </span>
-
-      <h3>Buổi ${video.buoi}: ${tenBai}</h3>
-
-      <p>Giáo viên: Cô Ngọc</p>
-
-      <iframe
-        loading="lazy"
-        src="https://www.youtube-nocookie.com/embed/${video.id}"
-        title="Hoá học 12 - Bài 15 - Buổi ${video.buoi}"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen>
-      </iframe>
-
-      <a class="link"
-        href="https://www.youtube.com/watch?v=${video.id}"
-        target="_blank"
-        rel="noopener noreferrer">
-        Xem trên YouTube
-      </a>
-
+      <h3>📚 Tài liệu lý thuyết</h3>
+      <p class="pending">Đang cập nhật</p>
     </div>
-  `).join("");
+
+    <div class="card">
+      <h3>📝 Bài tập luyện tập</h3>
+      <p class="pending">Đang cập nhật</p>
+    </div>
+
+  </div>
+
+</details>
+
+`).join("");
 
 </script>
 
