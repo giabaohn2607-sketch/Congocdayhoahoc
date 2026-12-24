@@ -1,0 +1,83 @@
+ 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cô Ngọc dạy Hoá Học</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f0f7f5;
+  color: #163e35;
+}
+header {
+  background: #124c40;
+  color: white;
+  padding: 20px;
+  font-weight: bold;
+}
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 24px;
+}
+.hero {
+  background: #176b56;
+  color: white;
+  padding: 30px 24px;
+  border-radius: 24px;
+  margin-bottom: 30px;
+}
+button {
+  display: block;
+  width: 100%;
+  padding: 22px;
+  margin: 12px 0;
+  border: 1px solid #d5e5df;
+  border-radius: 16px;
+  background: white;
+  color: #176b56;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+}
+button:hover { background: #dcefe7; }
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+<header>🧪 Cô Ngọc dạy Hoá Học</header>
+<main>
+  <section class="hero">
+    <small>KHÔNG GIAN HỌC TẬP</small>
+    <h1>Khám phá Hoá học cùng cô Ngọc</h1>
+    <p>Học để hiểu. Hiểu để tiến xa.</p>
+  </section>
+  <h2>Chọn khối lớp của bạn</h2>
+  <button onclick="chonLop(10)">⚛️ Hoá học 10 →</button>
+  <button onclick="chonLop(11)">🧪 Hoá học 11 →</button>
+  <button onclick="chonLop(12)">🔬 Hoá học 12 →</button>
+  <section id="noidung" aria-live="polite"></section>
+</main>
+<footer>
+  Giáo viên: Cô Ngọc<br>
+  Designed & Developed by Bảo<br>
+  © 2026
+</footer>
+<script>
+function chonLop(lop) {
+  document.getElementById("noidung").textContent =
+    "Hoá học " + lop + " — Bài giảng đang được cập nhật.";
+}
+</script>
+</body>
+</html>
