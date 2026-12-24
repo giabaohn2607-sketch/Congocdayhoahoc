@@ -1,29 +1,34 @@
- 
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cô Ngọc dạy Hoá Học</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
   background: #f0f7f5;
   color: #163e35;
 }
+
 header {
   background: #124c40;
   color: white;
   padding: 20px;
   font-weight: bold;
 }
+
 main {
   max-width: 900px;
   margin: auto;
   padding: 20px;
 }
+
 .hero {
   background: linear-gradient(135deg,#124c40,#21876c);
   color: white;
@@ -31,7 +36,11 @@ main {
   border-radius: 24px;
   margin-bottom: 25px;
 }
-.hero h1 { font-size: 30px; }
+
+.hero h1 {
+  font-size: 30px;
+}
+
 button, summary {
   padding: 18px;
   border: 1px solid #d5e5df;
@@ -43,25 +52,53 @@ button, summary {
   cursor: pointer;
   text-align: left;
 }
+
 button {
   display: block;
   width: 100%;
   margin: 10px 0;
 }
+
 button:disabled {
   opacity: 0.5;
   cursor: default;
 }
-small { font-weight: normal; }
-details { margin: 14px 0; }
-.content { padding: 12px 0; }
+
+small {
+  font-weight: normal;
+}
+
+details {
+  margin: 14px 0;
+}
+
+.content {
+  padding: 12px 0;
+}
+
 .card {
   background: white;
   padding: 16px;
   border-radius: 18px;
   border: 1px solid #d5e5df;
-  margin: 12px 0;
+  margin: 14px 0;
 }
+
+.card h3 {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.session {
+  display: inline-block;
+  background: #e1f2eb;
+  color: #176b56;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
 iframe {
   width: 100%;
   aspect-ratio: 16/9;
@@ -69,6 +106,7 @@ iframe {
   border-radius: 12px;
   background: #142e27;
 }
+
 .link {
   display: block;
   background: #176b56;
@@ -79,23 +117,36 @@ iframe {
   border-radius: 10px;
   margin-top: 12px;
 }
+
 .pending {
   color: #64748b;
   font-size: 13px;
 }
+
+.count {
+  color: #176b56;
+  background: #e1f2eb;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
 footer {
   padding: 30px;
   text-align: center;
   color: #64748b;
   font-size: 13px;
+  line-height: 1.8;
 }
 </style>
 </head>
+
 <body>
 
 <header>🧪 Cô Ngọc dạy Hoá Học</header>
 
 <main>
+
 <section class="hero">
   <small>KHÔNG GIAN HỌC TẬP</small>
   <h1>Khám phá Hoá học cùng cô Ngọc</h1>
@@ -123,6 +174,7 @@ footer {
 <h2>Chương trình Hoá học 12</h2>
 
 <details>
+
 <summary>
   Chương 5. Pin điện và điện phân
 </summary>
@@ -130,102 +182,14 @@ footer {
 <div class="content">
 
 <details>
+
 <summary>
   Bài 15. Thế điện cực và nguồn điện hoá học
 </summary>
 
-<div class="card">
-  <small>VIDEO BÀI GIẢNG</small>
-  <h3>▶️ Buổi 1</h3>
-  <p>Giáo viên: Cô Ngọc</p>
+<p class="count" id="soluongvideo"></p>
 
-  <iframe
-    loading="lazy"
-    src="https://www.youtube-nocookie.com/embed/Rt9mzHUkSZU"
-    title="Bài giảng Hoá học 12 - Bài 15 - Buổi 1"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    allowfullscreen>
-  </iframe>
-
-  <a class="link"
-    href="https://www.youtube.com/watch?v=Rt9mzHUkSZU"
-    target="_blank" rel="noopener noreferrer">
-    Xem trên YouTube
-  </a>
-</div>
-
-<div class="card">
-  <small>VIDEO BÀI GIẢNG</small>
-  <h3>▶️ Buổi 2</h3>
-  <p>Giáo viên: Cô Ngọc</p>
-
-  <iframe
-    loading="lazy"
-    src="https://www.youtube-nocookie.com/embed/Zlye5rlrgxY"
-    title="Hoá học 12 - Bài 15 - Buổi 2"
-    allowfullscreen>
-  </iframe>
-
-  <a class="link"
-    href="https://www.youtube.com/watch?v=Zlye5rlrgxY"
-    target="_blank" rel="noopener noreferrer">
-    Xem trên YouTube
-  </a>
-</div>
-
-
-<div class="card">
-  <small>VIDEO BÀI GIẢNG</small>
-  <h3>▶️ Buổi 3</h3>
-  <p>Giáo viên: Cô Ngọc</p>
-  <iframe
-    loading="lazy"
-    src="https://www.youtube-nocookie.com/embed/Nq0B3WbZwFU"
-    title="Bài 15 - Buổi 3"
-    allowfullscreen>
-  </iframe>
-  <a class="link"
-    href="https://www.youtube.com/watch?v=Nq0B3WbZwFU"
-    target="_blank" rel="noopener noreferrer">
-    Xem trên YouTube
-  </a>
-</div>
-
-<div class="card">
-  <small>VIDEO BÀI GIẢNG</small>
-  <h3>▶️ Buổi 4</h3>
-  <p>Giáo viên: Cô Ngọc</p>
-  <iframe
-    loading="lazy"
-    src="https://www.youtube-nocookie.com/embed/yIAB5qIqi-Q"
-    title="Bài 15 - Buổi 4"
-    allowfullscreen>
-  </iframe>
-  <a class="link"
-    href="https://www.youtube.com/watch?v=yIAB5qIqi-Q"
-    target="_blank" rel="noopener noreferrer">
-    Xem trên YouTube
-  </a>
-</div>
-
-<div class="card">
-  <small>VIDEO BÀI GIẢNG</small>
-  <h3>▶️ Buổi 5</h3>
-  <p>Giáo viên: Cô Ngọc</p>
-  <iframe
-    loading="lazy"
-    src="https://www.youtube-nocookie.com/embed/GDNTAAFCq78"
-    title="Bài 15 - Buổi 5"
-    allowfullscreen>
-  </iframe>
-  <a class="link"
-    href="https://www.youtube.com/watch?v=GDNTAAFCq78"
-    target="_blank" rel="noopener noreferrer">
-    Xem trên YouTube
-  </a>
-</div>
-
+<div id="danhsachvideo"></div>
 
 <div class="card">
   <h3>📚 Tài liệu lý thuyết</h3>
@@ -247,19 +211,65 @@ footer {
 <footer>
   Giáo viên: Cô Ngọc<br>
   Designed &amp; Developed by Nguyễn Hoàng Gia Bảo<br>
-© 2026 · Version 0.2.2
+  © 2026 · Version 0.2.3
 </footer>
 
 <script>
+
 function moLop12() {
   const lop = document.getElementById("lop12");
   lop.hidden = !lop.hidden;
+
   if (!lop.hidden) {
     lop.scrollIntoView({behavior:"smooth"});
   }
 }
+
+const videos = [
+  {buoi: 1, id: "Rt9mzHUkSZU"},
+  {buoi: 2, id: "Zlye5rlrgxY"},
+  {buoi: 3, id: "Nq0B3WbZwFU"},
+  {buoi: 4, id: "yIAB5qIqi-Q"},
+  {buoi: 5, id: "GDNTAAFCq78"}
+];
+
+const tenBai = "CHƯƠNG 5 - BÀI 1: THẾ ĐIỆN CỰC VÀ NGUỒN ĐIỆN HÓA HỌC";
+
+document.getElementById("soluongvideo").textContent =
+  "🎬 " + videos.length + " video bài giảng";
+
+document.getElementById("danhsachvideo").innerHTML =
+  videos.map(video => `
+    <div class="card">
+
+      <span class="session">
+        VIDEO BÀI GIẢNG
+      </span>
+
+      <h3>Buổi ${video.buoi}: ${tenBai}</h3>
+
+      <p>Giáo viên: Cô Ngọc</p>
+
+      <iframe
+        loading="lazy"
+        src="https://www.youtube-nocookie.com/embed/${video.id}"
+        title="Hoá học 12 - Bài 15 - Buổi ${video.buoi}"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+
+      <a class="link"
+        href="https://www.youtube.com/watch?v=${video.id}"
+        target="_blank"
+        rel="noopener noreferrer">
+        Xem trên YouTube
+      </a>
+
+    </div>
+  `).join("");
+
 </script>
 
 </body>
 </html>
-
