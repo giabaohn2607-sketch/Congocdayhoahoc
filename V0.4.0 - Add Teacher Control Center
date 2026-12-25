@@ -1,0 +1,815 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Cô Ngọc · Trung tâm quản trị</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,sans-serif;background:#f0f7f5;color:#163e35}
+header{background:#124c40;color:white;padding:20px;font-weight:700}
+main{max-width:900px;margin:auto;padding:20px}
+.hero{background:linear-gradient(135deg,#124c40,#21876c);color:white;padding:24px;border-radius:24px;margin-bottom:18px}
+.hero h1{font-size:clamp(24px,5vw,32px);margin:10px 0}
+.hero p{margin-bottom:0}
+.card{background:white;border:1px solid #d5e5df;border-radius:18px;padding:16px;margin:14px 0}
+button,input,select{font:inherit;border:1px solid #d5e5df;border-radius:12px;padding:12px;background:white;color:#163e35;min-width:0}
+button{font-weight:650;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:#176b56;color:white;border-color:#176b56}
+.danger{color:#a12626}
+.muted{color:#64748b;font-size:14px}
+.error{color:#a12626;overflow-wrap:anywhere}
+a{color:#176b56;font-weight:650}
+header a{color:white}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{margin:0}
+.stat strong{display:block;font-size:26px}
+.tools{display:grid;grid-template-columns:1fr;gap:10px}
+.tools input,.tools select{width:100%}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1 1 130px}
+.person{display:flex;gap:12px;align-items:center}
+.person img{width:50px;height:50px;border-radius:50%;object-fit:cover}
+.person div{min-width:0;overflow-wrap:anywhere}
+.person h3{margin:0 0 4px;font-size:18px}
+.tag{display:inline-block;border-radius:8px;padding:5px 9px;background:#e1f2eb;font-size:13px;font-weight:650}
+.tag[data-status="blocked"],.tag[data-status="rejected"]{background:#f9e5e5;color:#912b2b}
+footer{text-align:center;padding:25px;color:#64748b;font-size:13px;line-height:1.8}
+@media(min-width:680px){
+.stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tools{grid-template-columns:2fr 1fr 1fr auto}
+}
+</style>
+</head>
+
+<body>
+
+<header>🧪 Cô Ngọc dạy Hoá Học · Quản trị</header>
+
+<main>
+
+<section class="hero">
+  <small>TEACHER CONTROL CENTER</small>
+  <h1>Trung tâm quản trị giáo viên</h1>
+  <p>Quản lý hồ sơ và quyền học tập của học sinh.</p>
+</section>
+
+<a href="./index.html">← Về không gian học tập</a>
+
+<section class="card">
+
+  <p id="message" role="status">
+    Đang kết nối...
+  </p>
+
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <p id="identity" class="muted" hidden></p>
+
+  <button id="login" class="primary" hidden>
+    Đăng nhập bằng Google
+  </button>
+
+  <button id="logout" hidden>
+    Đăng xuất
+  </button>
+
+</section>
+
+<section id="dashboard" hidden>
+
+  <h2>Tổng quan học sinh</h2>
+
+  <div class="stats" id="stats"></div>
+
+  <h2>Danh sách hồ sơ</h2>
+
+  <div class="card tools">
+
+    <input
+      id="search"
+      type="search"
+      placeholder="Tìm họ tên hoặc lớp"
+      aria-label="Tìm họ tên hoặc lớp"
+      autocomplete="off">
+
+    <select id="classFilter" aria-label="Lọc theo lớp">
+      <option value="">Tất cả lớp</option>
+    </select>
+
+    <select id="statusFilter" aria-label="Lọc theo trạng thái">
+      <option value="">Tất cả trạng thái</option>
+      <option value="pending">Chờ duyệt</option>
+      <option value="approved">Đã duyệt</option>
+      <option value="rejected">Từ chối</option>
+      <option value="blocked">Đã khóa</option>
+    </select>
+
+    <button id="refresh">↻ Làm mới</button>
+
+  </div>
+
+  <p class="muted" id="notice" role="status"></p>
+
+  <div id="students"></div>
+
+</section>
+
+</main>
+
+<footer>
+  Giáo viên: Cô Ngọc<br>
+  Designed &amp; Developed by Nguyễn Hoàng Gia Bảo<br>
+  © 2026 · Version 0.4.0 (thử nghiệm)
+</footer>
+
+<script type="module">
+
+// =================================
+// KẾT NỐI FIREBASE
+// =================================
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  collection,
+  onSnapshot,
+  getDocsFromServer,
+  runTransaction
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCzIzuJFKIGBFNjHZ_A3U0j22QXNJuCQoI",
+  authDomain: "congocdayhoahoc.firebaseapp.com",
+  projectId: "congocdayhoahoc",
+  storageBucket: "congocdayhoahoc.firebasestorage.app",
+  messagingSenderId: "404800875714",
+  appId: "1:404800875714:web:038892685f6f1eeae39f5b"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+const labels = {
+  pending: "Chờ duyệt",
+  approved: "Đã duyệt",
+  rejected: "Từ chối",
+  blocked: "Đã khóa"
+};
+
+const label = s =>
+  Object.hasOwn(labels, s)
+    ? labels[s]
+    : "Không xác định";
+
+let stopRole = () => {};
+let generation = 0;
+let requestId = 0;
+let admin = false;
+let busy = false;
+let rows = [];
+
+// =================================
+// BẢO VỆ GIAO DIỆN QUẢN TRỊ
+// =================================
+
+function showError(e) {
+  $("error").textContent =
+    "Không thể hoàn tất thao tác. " +
+    (e.code || e.message || "Vui lòng thử lại.");
+
+  $("error").hidden = false;
+}
+
+function clearError() {
+  $("error").textContent = "";
+  $("error").hidden = true;
+}
+
+function lock() {
+
+  admin = false;
+  busy = false;
+  requestId++;
+  rows = [];
+
+  $("dashboard").hidden = true;
+  $("students").replaceChildren();
+  $("stats").replaceChildren();
+
+  $("classFilter").replaceChildren(
+    new Option("Tất cả lớp", "")
+  );
+
+  $("search").value = "";
+  $("statusFilter").value = "";
+  $("notice").textContent = "";
+
+}
+
+function current(g, uid) {
+  return generation === g &&
+    auth.currentUser?.uid === uid;
+}
+
+function canUse(g, uid) {
+  return current(g, uid) && admin;
+}
+
+function el(tag, txt, cls) {
+
+  const n = document.createElement(tag);
+
+  if (txt !== undefined) {
+    n.textContent = txt;
+  }
+
+  if (cls) {
+    n.className = cls;
+  }
+
+  return n;
+}
+
+function normalize(s) {
+
+  return String(s ?? "")
+    .toLocaleLowerCase("vi")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/đ/g, "d");
+
+}
+
+function photoURL(value) {
+
+  try {
+
+    const u = new URL(value);
+
+    return u.protocol === "https:" &&
+      /^lh\d+\.googleusercontent\.com$/i.test(u.hostname) &&
+      !u.username &&
+      !u.password
+        ? u.href
+        : "";
+
+  } catch {
+    return "";
+  }
+
+}
+
+// =================================
+// HIỂN THỊ DANH SÁCH HỌC SINH
+// =================================
+
+function render() {
+
+  if (!admin) return;
+
+  const stats = $("stats");
+
+  stats.replaceChildren();
+
+  for (const [name, count] of [
+    ["Tổng số", rows.length],
+    ...Object.entries(labels).map(
+      ([s, t]) => [
+        t,
+        rows.filter(r => r.status === s).length
+      ]
+    )
+  ]) {
+
+    const card = el(
+      "div",
+      undefined,
+      "card stat"
+    );
+
+    card.append(
+      el("small", name),
+      el("strong", String(count))
+    );
+
+    stats.append(card);
+
+  }
+
+  const classFilter = $("classFilter");
+  const selected = classFilter.value;
+
+  const classes = [
+    ...new Set(
+      rows.map(r => r.class).filter(Boolean)
+    )
+  ].sort((a,b) => a.localeCompare(b,"vi"));
+
+  classFilter.replaceChildren(
+    new Option("Tất cả lớp", ""),
+    ...classes.map(c => new Option(c,c))
+  );
+
+  if (classes.includes(selected)) {
+    classFilter.value = selected;
+  }
+
+  const q = normalize($("search").value.trim());
+
+  const status = $("statusFilter").value;
+
+  const visible = rows.filter(r =>
+    (!q || normalize(r.name + " " + r.class).includes(q))
+    && (!classFilter.value || r.class === classFilter.value)
+    && (!status || r.status === status)
+  );
+
+  $("notice").textContent = busy
+    ? "Đang xử lý..."
+    : `Hiển thị ${visible.length}/${rows.length} hồ sơ`;
+
+  $("refresh").disabled = busy;
+
+  const list = $("students");
+
+  list.replaceChildren();
+
+  if (!visible.length) {
+
+    list.append(
+      el("p", "Không có hồ sơ phù hợp.", "muted")
+    );
+
+    return;
+
+  }
+
+  for (const r of visible) {
+
+    const card = el("article", undefined, "card");
+
+    const person = el("div", undefined, "person");
+
+    const info = el("div");
+
+    const url = photoURL(r.photo);
+
+    if (url) {
+
+      const img = el("img");
+
+      img.alt = "Ảnh đại diện";
+      img.referrerPolicy = "no-referrer";
+      img.loading = "lazy";
+      img.onerror = () => img.remove();
+      img.src = url;
+
+      person.append(img);
+
+    }
+
+    const tag = el(
+      "span",
+      label(r.status),
+      "tag"
+    );
+
+    tag.dataset.status = r.status;
+
+    info.append(
+      el("h3", r.name || "Chưa có tên"),
+      el("p", r.class || "Chưa có lớp", "muted"),
+      tag
+    );
+
+    person.append(info);
+    card.append(person);
+
+    const actions = el(
+      "div",
+      undefined,
+      "actions"
+    );
+
+    for (const [s,t,cls] of [
+
+      [
+        "approved",
+        r.status === "blocked"
+          ? "Mở khóa & duyệt"
+          : "Duyệt",
+        "primary"
+      ],
+
+      ["rejected", "Từ chối", "danger"],
+
+      ["blocked", "Khóa quyền học", "danger"],
+
+      ["pending", "Đưa về chờ duyệt", ""]
+
+    ]) {
+
+      if (s === r.status) continue;
+
+      const b = el("button", t, cls);
+
+      b.disabled = busy;
+
+      b.onclick = () => changeStatus(r,s);
+
+      actions.append(b);
+
+    }
+
+    card.append(actions);
+
+    list.append(card);
+
+  }
+
+}
+
+// =================================
+// TẢI DỮ LIỆU TỪ FIRESTORE
+// =================================
+
+async function loadStudents() {
+
+  const g = generation;
+  const uid = auth.currentUser?.uid;
+
+  if (!canUse(g,uid) || busy) return;
+
+  const id = ++requestId;
+
+  busy = true;
+  rows = [];
+
+  render();
+
+  try {
+
+    const snap = await getDocsFromServer(
+      collection(db,"students")
+    );
+
+    if (!canUse(g,uid) || id !== requestId) {
+      return;
+    }
+
+    if (
+      snap.metadata.fromCache ||
+      snap.metadata.hasPendingWrites
+    ) {
+
+      throw new Error(
+        "Chưa có dữ liệu đã xác nhận từ máy chủ."
+      );
+
+    }
+
+    rows = snap.docs.map(d => {
+
+      const x = d.data();
+
+      return {
+        uid: d.id,
+        name: typeof x.name === "string" ? x.name : "",
+        class: typeof x.class === "string" ? x.class : "",
+        photo: typeof x.photo === "string" ? x.photo : "",
+        status: typeof x.status === "string" ? x.status : ""
+      };
+
+    });
+
+    rows.sort((a,b) =>
+      Number(b.status === "pending")
+      - Number(a.status === "pending")
+      || a.name.localeCompare(b.name,"vi")
+    );
+
+  } catch(e) {
+
+    if (canUse(g,uid) && id === requestId) {
+
+      rows = [];
+
+      if (e.code === "permission-denied") {
+
+        lock();
+
+        $("message").textContent =
+          "Không có quyền quản trị. Hãy đăng nhập lại để kiểm tra quyền.";
+
+      }
+
+      showError(e);
+
+    }
+
+  } finally {
+
+    if (canUse(g,uid) && id === requestId) {
+
+      busy = false;
+
+      render();
+
+    }
+
+  }
+
+}
+
+// =================================
+// DUYỆT VÀ KHÓA TÀI KHOẢN
+// =================================
+
+async function changeStatus(r,next) {
+
+  const g = generation;
+
+  const uid = auth.currentUser?.uid;
+
+  if (
+    !canUse(g,uid) ||
+    busy ||
+    !Object.hasOwn(labels,next)
+  ) return;
+
+  if (!confirm(
+    `Đổi trạng thái của ${r.name} thành «${label(next)}»?`
+  )) return;
+
+  busy = true;
+
+  clearError();
+
+  render();
+
+  try {
+
+    await runTransaction(db,async tx => {
+
+      const role = await tx.get(
+        doc(db,"admins",uid)
+      );
+
+      if (!role.exists() || !canUse(g,uid)) {
+
+        throw new Error(
+          "Quyền quản trị không còn hiệu lực."
+        );
+
+      }
+
+      const ref = doc(db,"students",r.uid);
+
+      const snap = await tx.get(ref);
+
+      if (
+        !snap.exists() ||
+        snap.data().status !== r.status
+      ) {
+
+        throw new Error(
+          "Hồ sơ đã thay đổi. Vui lòng kiểm tra lại."
+        );
+
+      }
+
+      tx.update(ref,{
+        status: next
+      });
+
+    });
+
+  } catch(e) {
+
+    if (canUse(g,uid)) {
+      showError(e);
+    }
+
+  } finally {
+
+    if (canUse(g,uid)) {
+
+      busy = false;
+
+      await loadStudents();
+
+    }
+
+  }
+
+}
+
+// =================================
+// ĐĂNG NHẬP GOOGLE
+// =================================
+
+$("login").onclick = async () => {
+
+  clearError();
+
+  $("login").disabled = true;
+
+  try {
+
+    await signInWithPopup(
+      auth,
+      new GoogleAuthProvider()
+    );
+
+  } catch(e) {
+
+    showError(e);
+
+  } finally {
+
+    $("login").disabled = false;
+
+  }
+
+};
+
+// =================================
+// ĐĂNG XUẤT
+// =================================
+
+$("logout").onclick = async () => {
+
+  clearError();
+
+  $("logout").disabled = true;
+
+  try {
+
+    await signOut(auth);
+
+  } catch(e) {
+
+    showError(e);
+
+  } finally {
+
+    $("logout").disabled = false;
+
+  }
+
+};
+
+$("refresh").onclick = () => {
+
+  clearError();
+
+  loadStudents();
+
+};
+
+$("search").oninput = render;
+
+$("classFilter").onchange = render;
+
+$("statusFilter").onchange = render;
+
+// =================================
+// XÁC MINH QUYỀN QUẢN TRỊ
+// =================================
+
+onAuthStateChanged(auth,user => {
+
+  const g = ++generation;
+
+  stopRole();
+
+  stopRole = () => {};
+
+  lock();
+
+  clearError();
+
+  $("login").hidden = !!user;
+
+  $("logout").hidden = !user;
+
+  $("identity").hidden = !user;
+
+  $("identity").textContent = user
+    ? (user.displayName || user.email || "Tài khoản Google")
+    : "";
+
+  if (!user) {
+
+    $("message").textContent =
+      "Đăng nhập bằng tài khoản Google của giáo viên.";
+
+    return;
+
+  }
+
+  $("message").textContent =
+    "Đang xác minh quyền quản trị...";
+
+  stopRole = onSnapshot(
+
+    doc(db,"admins",user.uid),
+
+    {
+      includeMetadataChanges: true
+    },
+
+    snap => {
+
+      if (!current(g,user.uid)) return;
+
+      if (
+        snap.metadata.fromCache ||
+        snap.metadata.hasPendingWrites
+      ) {
+
+        lock();
+
+        $("message").textContent =
+          "Đang xác minh quyền với máy chủ...";
+
+        return;
+
+      }
+
+      if (!snap.exists()) {
+
+        lock();
+
+        $("message").textContent =
+          "🔒 Tài khoản này chưa có quyền quản trị.";
+
+        return;
+
+      }
+
+      if (!admin) {
+
+        admin = true;
+
+        clearError();
+
+        $("message").textContent =
+          "✅ Đã xác minh quyền quản trị giáo viên.";
+
+        $("dashboard").hidden = false;
+
+        loadStudents();
+
+      }
+
+    },
+
+    e => {
+
+      if (current(g,user.uid)) {
+
+        lock();
+
+        $("message").textContent =
+          "Không xác minh được quyền quản trị.";
+
+        showError(e);
+
+      }
+
+    }
+
+  );
+
+},e => {
+
+  lock();
+
+  showError(e);
+
+});
+
+</script>
+
+</body>
+</html>
