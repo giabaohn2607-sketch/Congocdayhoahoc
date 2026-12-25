@@ -186,6 +186,72 @@ label{
   background:#124c40;
 }
 
+/* CONG DANG NHAP V0.4.1 */
+
+.gateway{
+  display:grid;
+  gap:12px;
+  margin-top:16px;
+}
+
+.gateway h2{
+  font-size:22px;
+  margin:0 0 4px;
+}
+
+.gateway-button{
+  display:flex;
+  width:100%;
+  align-items:center;
+  gap:14px;
+  padding:18px;
+  border-radius:16px;
+  text-decoration:none;
+  margin:0;
+  font-size:17px;
+  font-weight:700;
+  border:1px solid #d5e5df;
+  text-align:left;
+}
+
+.student-gateway{
+  background:white;
+  color:#176b56;
+}
+
+.teacher-gateway{
+  background:#124c40;
+  color:white;
+}
+
+.gateway-icon{
+  font-size:26px;
+}
+
+.gateway-text{
+  flex:1;
+  min-width:0;
+}
+
+.gateway-text small{
+  display:block;
+  margin-top:6px;
+  font-size:13px;
+  line-height:1.5;
+  opacity:.85;
+}
+
+.gateway-arrow{
+  font-size:22px;
+}
+
+.gateway-note{
+  text-align:center;
+  font-size:12px;
+  color:#64748b;
+  line-height:1.6;
+}
+
 </style>
 </head>
 
@@ -220,9 +286,54 @@ label{
     ↻ Thử kết nối lại
   </button>
 
-  <button id="login" hidden>
-    Đăng nhập bằng Google
-  </button>
+  <!-- CONG DANG NHAP -->
+
+  <div class="gateway" id="gateway" hidden>
+
+    <h2>Chào mừng bạn!</h2>
+
+    <button
+      id="login"
+      class="gateway-button student-gateway">
+
+      <span class="gateway-icon">🎓</span>
+
+      <span class="gateway-text">
+        Đăng nhập học sinh
+        <small>
+          Học tập bằng tài khoản Google
+        </small>
+      </span>
+
+      <span class="gateway-arrow">›</span>
+
+    </button>
+
+    <a
+      class="gateway-button teacher-gateway"
+      href="./admin.html">
+
+      <span class="gateway-icon">🛡️</span>
+
+      <span class="gateway-text">
+        Đăng nhập giáo viên
+        <small>
+          Quản lý và xét duyệt học sinh
+        </small>
+      </span>
+
+      <span class="gateway-arrow">›</span>
+
+    </a>
+
+    <p class="gateway-note">
+      Trung tâm quản trị chỉ dành cho
+      giáo viên đã được cấp quyền.
+    </p>
+
+  </div>
+
+  <!-- HO SO -->
 
   <div id="profile" hidden>
 
@@ -336,7 +447,7 @@ label{
 <footer>
   Giáo viên: Cô Ngọc<br>
   Designed &amp; Developed by Nguyễn Hoàng Gia Bảo<br>
-  © 2026 · Version 0.4.0
+  © 2026 · Version 0.4.1
 </footer>
 
 <script>
@@ -388,16 +499,14 @@ let timer = null;
 let stage = "";
 
 // =================================
-// QUAN LY TRANG THAI KET NOI
+// QUAN LY KET NOI
 // =================================
 
 function lock(){
 
   approved = false;
-
   $("learning").hidden = true;
   $("lop12").hidden = true;
-
   $("danhsachchuong").replaceChildren();
 
 }
@@ -529,7 +638,7 @@ async function start(){
     }
 
     // =================================
-    // HIEN THI TRANG THAI TAI KHOAN
+    // HIEN THI TAI KHOAN
     // =================================
 
     function render(){
@@ -682,7 +791,7 @@ async function start(){
     }
 
     // =================================
-    // THEO DOI DU LIEU FIRESTORE
+    // THEO DOI FIRESTORE
     // =================================
 
     function connect(user){
@@ -711,7 +820,7 @@ async function start(){
 
       $("roleNote").textContent = "";
 
-      $("login").hidden = !!user;
+      $("gateway").hidden = !!user;
       $("profile").hidden = !user;
 
       $("avatar").hidden = true;
@@ -722,7 +831,7 @@ async function start(){
 
       if(!user){
 
-        message("Đăng nhập để học cùng cô Ngọc");
+        message("Chọn hình thức đăng nhập");
 
         return;
 
@@ -744,7 +853,7 @@ async function start(){
 
       waiting("Đang kiểm tra hồ sơ...");
 
-      // XAC MINH QUYEN GIAO VIEN
+      // QUYEN GIAO VIEN
 
       stopAdmin = dbSDK.onSnapshot(
 
@@ -792,7 +901,7 @@ async function start(){
 
       );
 
-      // XAC MINH HO SO HOC SINH
+      // HO SO HOC SINH
 
       stopStudent = dbSDK.onSnapshot(
 
@@ -843,7 +952,7 @@ async function start(){
     }
 
     // =================================
-    // DANG NHAP GOOGLE
+    // DANG NHAP HOC SINH
     // =================================
 
     $("login").onclick = async () => {
@@ -1018,7 +1127,7 @@ async function start(){
         finish();
 
         $("profile").hidden = true;
-        $("login").hidden = true;
+        $("gateway").hidden = true;
 
         message("Không xác minh được đăng nhập");
 
