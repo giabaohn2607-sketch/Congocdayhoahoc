@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -8,6 +7,10 @@
 
 <style>
 * { box-sizing: border-box; }
+
+[hidden] {
+  display: none !important;
+}
 
 body {
   margin: 0;
@@ -41,19 +44,22 @@ main {
   font-size: 30px;
 }
 
-button, summary {
+button, summary, input {
   padding: 18px;
   border: 1px solid #d5e5df;
   border-radius: 14px;
   background: white;
   color: #176b56;
   font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
   text-align: left;
 }
 
-button {
+button, summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button, input {
   display: block;
   width: 100%;
   margin: 10px 0;
@@ -108,7 +114,7 @@ iframe {
   background: #142e27;
 }
 
-.link {
+.link, .primary {
   display: block;
   background: #176b56;
   color: white;
@@ -139,6 +145,23 @@ footer {
   font-size: 13px;
   line-height: 1.8;
 }
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.error {
+  color: #a12626;
+  overflow-wrap: anywhere;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+}
 </style>
 </head>
 
@@ -154,29 +177,111 @@ footer {
   <p>Học để hiểu. Hiểu để tiến xa.</p>
 </section>
 
-<h2>Chọn khối lớp của bạn</h2>
+<!-- HỆ THỐNG TÀI KHOẢN -->
 
-<button disabled>
-  ⚛️ Hoá học 10
-  <small> · Sắp ra mắt</small>
-</button>
+<section class="card" id="account">
 
-<button disabled>
-  🧪 Hoá học 11
-  <small> · Sắp ra mắt</small>
-</button>
+  <p id="message" role="status">
+    Đang kết nối...
+  </p>
 
-<button onclick="moLop12()">
-  🔬 Hoá học 12 →
-</button>
+  <p id="error" class="error" role="alert"></p>
 
-<section id="lop12" hidden>
+  <button id="login" hidden>
+    Đăng nhập bằng Google
+  </button>
 
-  <h2>Chương trình Hoá học 12</h2>
+  <div id="profile" hidden>
 
-  <p class="count" id="tongvideo"></p>
+    <img
+      id="avatar"
+      class="avatar"
+      alt="Ảnh đại diện"
+      referrerpolicy="no-referrer"
+      hidden>
 
-  <div id="danhsachchuong"></div>
+    <p id="identity"></p>
+
+    <form id="register" hidden>
+
+      <label for="name">Họ và tên</label>
+
+      <input
+        id="name"
+        required
+        maxlength="100"
+        autocomplete="name">
+
+      <label for="class">Lớp học</label>
+
+      <input
+        id="class"
+        required
+        maxlength="40"
+        placeholder="Ví dụ: 12A1">
+
+      <p class="pending">
+        Họ tên, lớp và đường dẫn ảnh Google
+        được lưu để cô kiểm tra và duyệt hồ sơ.
+      </p>
+
+      <label>
+        <input
+          id="consent"
+          type="checkbox"
+          required
+          style="display:inline;width:auto">
+
+        Đồng ý gửi thông tin để xét duyệt.
+      </label>
+
+      <button class="primary" type="submit">
+        Gửi yêu cầu đăng ký
+      </button>
+
+    </form>
+
+    <button id="refresh" hidden>
+      Kiểm tra trạng thái duyệt
+    </button>
+
+    <button id="logout">
+      Đăng xuất
+    </button>
+
+  </div>
+
+</section>
+
+<!-- KHU VỰC HỌC TẬP -->
+
+<section id="learning" hidden>
+
+  <h2>Chọn khối lớp của bạn</h2>
+
+  <button disabled>
+    ⚛️ Hoá học 10
+    <small> · Sắp ra mắt</small>
+  </button>
+
+  <button disabled>
+    🧪 Hoá học 11
+    <small> · Sắp ra mắt</small>
+  </button>
+
+  <button id="open12">
+    🔬 Hoá học 12 →
+  </button>
+
+  <section id="lop12" hidden>
+
+    <h2>Chương trình Hoá học 12</h2>
+
+    <p class="count" id="tongvideo"></p>
+
+    <div id="danhsachchuong"></div>
+
+  </section>
 
 </section>
 
@@ -185,20 +290,53 @@ footer {
 <footer>
   Giáo viên: Cô Ngọc<br>
   Designed &amp; Developed by Nguyễn Hoàng Gia Bảo<br>
-  © 2026 · Version 0.2.4
+  © 2026 · Version 0.3.0
 </footer>
 
-<script>
+<script type="module">
 
-function moLop12() {
-  const lop = document.getElementById("lop12");
+// =================================
+// KẾT NỐI FIREBASE
+// =================================
 
-  lop.hidden = !lop.hidden;
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-  if (!lop.hidden) {
-    lop.scrollIntoView({behavior:"smooth"});
-  }
-}
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDocFromServer,
+  setDoc,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCzIzuJFKIGBFNjHZ_A3U0j22QXNJuCQoI",
+  authDomain: "congocdayhoahoc.firebaseapp.com",
+  projectId: "congocdayhoahoc",
+  storageBucket: "congocdayhoahoc.firebasestorage.app",
+  messagingSenderId: "404800875714",
+  appId: "1:404800875714:web:038892685f6f1eeae39f5b"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+let unsubscribe = () => {};
+let generation = 0;
+let approved = false;
 
 // =================================
 // KHO VIDEO BÀI GIẢNG HOÁ HỌC 12
@@ -233,99 +371,392 @@ const chuongTrinh = [
       "aBdl_4_aoOA",
       "jOE1O0FEaOk"
     ]
+  },
 
-},
+  // CHƯƠNG 7
 
-// CHƯƠNG 7
+  {
+    chuong: 7,
+    ten: "Kim loại nhóm IA và IIA",
 
-{
-  chuong: 7,
-  ten: "Kim loại nhóm IA và IIA",
-  videos: [
-    "a9AscqfzVns",
-    "10fhHVfWrEs"
-  ]
-}
-
+    videos: [
+      "a9AscqfzVns",
+      "10fhHVfWrEs"
+    ]
+  }
 
 ];
 
 // =================================
-// TỰ ĐỘNG HIỂN THỊ SỐ LƯỢNG VIDEO
+// KHÓA GIAO DIỆN HỌC TẬP
 // =================================
 
-const tongVideo = chuongTrinh.reduce(
-  (tong, ch) => tong + ch.videos.length, 0
-);
+function lock() {
+  approved = false;
+  $("learning").hidden = true;
+  $("lop12").hidden = true;
+  $("danhsachchuong").replaceChildren();
+}
 
-document.getElementById("tongvideo").textContent =
-  "📚 " + chuongTrinh.length + " chương · " +
-  tongVideo + " video bài giảng";
+function error(e) {
+  $("error").textContent =
+    "Không thể hoàn tất thao tác. " +
+    (e.code || e.message || "Vui lòng thử lại.");
+}
 
 // =================================
-// TỰ ĐỘNG TẠO DANH SÁCH CHƯƠNG
+// KIỂM TRA TRẠNG THÁI HỌC SINH
 // =================================
 
-document.getElementById("danhsachchuong").innerHTML =
-chuongTrinh.map(ch => `
+function render(snapshot) {
 
-<details>
+  $("register").hidden = true;
+  $("refresh").hidden = true;
 
-  <summary>
-    Chương ${ch.chuong}. ${ch.ten}
-    <br>
-    <small>${ch.videos.length} buổi học</small>
-  </summary>
+  if (!snapshot.exists()) {
 
-  <div class="content">
+    lock();
 
-    ${ch.videos.map((id, index) => `
+    $("message").textContent =
+      "Hoàn thiện hồ sơ học sinh";
+
+    $("register").hidden = false;
+
+    return;
+  }
+
+  const data = snapshot.data();
+
+  $("identity").textContent =
+    data.name + " · " + data.class;
+
+  if (data.status === "approved") {
+
+    $("message").textContent =
+      "✅ Đã duyệt";
+
+    approved = true;
+
+    $("learning").hidden = false;
+
+  } else {
+
+    lock();
+
+    $("message").textContent =
+      "⏳ Chờ duyệt";
+
+    $("refresh").hidden = false;
+
+  }
+}
+
+// =================================
+// ĐĂNG NHẬP GOOGLE
+// =================================
+
+$("login").onclick = async () => {
+
+  $("error").textContent = "";
+  $("login").disabled = true;
+
+  try {
+
+    await signInWithPopup(
+      auth,
+      new GoogleAuthProvider()
+    );
+
+  } catch (e) {
+
+    error(e);
+
+  } finally {
+
+    $("login").disabled = false;
+
+  }
+};
+
+// =================================
+// ĐĂNG XUẤT
+// =================================
+
+$("logout").onclick = async () => {
+
+  try {
+    await signOut(auth);
+  } catch (e) {
+    error(e);
+  }
+
+};
+
+// =================================
+// THEO DÕI TÀI KHOẢN
+// =================================
+
+onAuthStateChanged(auth, user => {
+
+  const g = ++generation;
+
+  unsubscribe();
+
+  lock();
+
+  $("error").textContent = "";
+  $("register").hidden = true;
+  $("refresh").hidden = true;
+
+  $("login").hidden = !!user;
+  $("profile").hidden = !user;
+
+  $("avatar").hidden = true;
+  $("avatar").removeAttribute("src");
+
+  if (!user) {
+
+    $("message").textContent =
+      "Đăng nhập để học cùng cô Ngọc";
+
+    return;
+  }
+
+  $("identity").textContent =
+    user.displayName || "Học sinh";
+
+  $("name").value = user.displayName || "";
+  $("class").value = "";
+  $("consent").checked = false;
+
+  if (user.photoURL?.startsWith("https://")) {
+
+    $("avatar").src = user.photoURL;
+    $("avatar").hidden = false;
+
+  }
+
+  $("message").textContent =
+    "Đang kiểm tra hồ sơ...";
+
+  unsubscribe = onSnapshot(
+
+    doc(db, "students", user.uid),
+
+    { includeMetadataChanges: true },
+
+    snapshot => {
+
+      if (g !== generation) return;
+
+      if (
+        snapshot.metadata.fromCache ||
+        snapshot.metadata.hasPendingWrites
+      ) {
+
+        lock();
+
+        $("message").textContent =
+          "Đang xác nhận hồ sơ...";
+
+        return;
+      }
+
+      render(snapshot);
+
+    },
+
+    e => {
+
+      if (g !== generation) return;
+
+      lock();
+
+      $("message").textContent =
+        "Không đọc được hồ sơ";
+
+      error(e);
+
+      $("refresh").hidden = false;
+
+    }
+
+  );
+
+});
+
+// =================================
+// ĐĂNG KÝ HỒ SƠ HỌC SINH
+// =================================
+
+$("register").onsubmit = async e => {
+
+  e.preventDefault();
+
+  const user = auth.currentUser;
+
+  if (!user) return;
+
+  const name = $("name").value.trim();
+  const className = $("class").value.trim();
+
+  if (!name || !className) return;
+
+  const btn = e.target.querySelector("button");
+
+  btn.disabled = true;
+
+  try {
+
+    await setDoc(
+
+      doc(db, "students", user.uid),
+
+      {
+        name: name,
+        class: className,
+        photo: user.photoURL || "",
+        status: "pending"
+      }
+
+    );
+
+  } catch (e) {
+
+    error(e);
+
+  } finally {
+
+    btn.disabled = false;
+
+  }
+
+};
+
+// =================================
+// KIỂM TRA LẠI TRẠNG THÁI DUYỆT
+// =================================
+
+$("refresh").onclick = async () => {
+
+  const user = auth.currentUser;
+  const g = generation;
+
+  if (!user) return;
+
+  try {
+
+    const snapshot = await getDocFromServer(
+      doc(db, "students", user.uid)
+    );
+
+    if (g === generation) {
+      render(snapshot);
+    }
+
+  } catch (e) {
+
+    error(e);
+
+  }
+
+};
+
+// =================================
+// MỞ CHƯƠNG TRÌNH HOÁ HỌC 12
+// =================================
+
+$("open12").onclick = () => {
+
+  if (!approved) return;
+
+  const lop = $("lop12");
+
+  lop.hidden = !lop.hidden;
+
+  if (lop.hidden) {
+
+    $("danhsachchuong").replaceChildren();
+
+    return;
+  }
+
+  const tongVideo = chuongTrinh.reduce(
+    (tong, ch) => tong + ch.videos.length,
+    0
+  );
+
+  $("tongvideo").textContent =
+    "📚 " + chuongTrinh.length +
+    " chương · " + tongVideo +
+    " video bài giảng";
+
+  $("danhsachchuong").innerHTML =
+  chuongTrinh.map(ch => `
+
+  <details>
+
+    <summary>
+      Chương ${ch.chuong}. ${ch.ten}
+      <br>
+      <small>${ch.videos.length} buổi học</small>
+    </summary>
+
+    <div class="content">
+
+      ${ch.videos.map((id, index) => `
+
+        <div class="card">
+
+          <span class="session">
+            VIDEO BÀI GIẢNG
+          </span>
+
+          <h3>▶️ Buổi ${index + 1}</h3>
+
+          <p>Giáo viên: Cô Ngọc</p>
+
+          <iframe
+            loading="lazy"
+            src="https://www.youtube-nocookie.com/embed/${id}"
+            title="Hoá 12 - Chương ${ch.chuong} - Buổi ${index + 1}"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+
+          <a class="link"
+            href="https://www.youtube.com/watch?v=${id}"
+            target="_blank"
+            rel="noopener noreferrer">
+            Xem trên YouTube
+          </a>
+
+        </div>
+
+      `).join("")}
 
       <div class="card">
-
-        <span class="session">
-          VIDEO BÀI GIẢNG
-        </span>
-
-        <h3>▶️ Buổi ${index + 1}</h3>
-
-        <p>Giáo viên: Cô Ngọc</p>
-
-        <iframe
-          loading="lazy"
-          src="https://www.youtube-nocookie.com/embed/${id}"
-          title="Hoá 12 - Chương ${ch.chuong} - Buổi ${index + 1}"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-
-        <a class="link"
-          href="https://www.youtube.com/watch?v=${id}"
-          target="_blank"
-          rel="noopener noreferrer">
-          Xem trên YouTube
-        </a>
-
+        <h3>📚 Tài liệu lý thuyết</h3>
+        <p class="pending">Đang cập nhật</p>
       </div>
 
-    `).join("")}
+      <div class="card">
+        <h3>📝 Bài tập luyện tập</h3>
+        <p class="pending">Đang cập nhật</p>
+      </div>
 
-    <div class="card">
-      <h3>📚 Tài liệu lý thuyết</h3>
-      <p class="pending">Đang cập nhật</p>
     </div>
 
-    <div class="card">
-      <h3>📝 Bài tập luyện tập</h3>
-      <p class="pending">Đang cập nhật</p>
-    </div>
+  </details>
 
-  </div>
+  `).join("");
 
-</details>
+  lop.scrollIntoView({
+    behavior: "smooth"
+  });
 
-`).join("");
+};
 
 </script>
 
