@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -6,162 +7,185 @@
 <title>Cô Ngọc dạy Hoá Học</title>
 
 <style>
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
 
-[hidden] {
-  display: none !important;
+body{
+  margin:0;
+  font-family:system-ui,sans-serif;
+  background:#f0f7f5;
+  color:#163e35;
 }
 
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  background: #f0f7f5;
-  color: #163e35;
+header{
+  background:#124c40;
+  color:white;
+  padding:20px;
+  font-weight:bold;
 }
 
-header {
-  background: #124c40;
-  color: white;
-  padding: 20px;
-  font-weight: bold;
+main{
+  max-width:900px;
+  margin:auto;
+  padding:20px;
 }
 
-main {
-  max-width: 900px;
-  margin: auto;
-  padding: 20px;
+.hero{
+  background:linear-gradient(135deg,#124c40,#21876c);
+  color:white;
+  padding:30px 24px;
+  border-radius:24px;
+  margin-bottom:25px;
 }
 
-.hero {
-  background: linear-gradient(135deg,#124c40,#21876c);
-  color: white;
-  padding: 30px 24px;
-  border-radius: 24px;
-  margin-bottom: 25px;
+.hero h1{font-size:30px}
+
+button,summary,input{
+  padding:18px;
+  border:1px solid #d5e5df;
+  border-radius:14px;
+  background:white;
+  color:#176b56;
+  font-size:17px;
+  text-align:left;
 }
 
-.hero h1 {
-  font-size: 30px;
+button,summary{
+  font-weight:bold;
+  cursor:pointer;
 }
 
-button, summary, input {
-  padding: 18px;
-  border: 1px solid #d5e5df;
-  border-radius: 14px;
-  background: white;
-  color: #176b56;
-  font-size: 17px;
-  text-align: left;
+button,input{
+  display:block;
+  width:100%;
+  margin:10px 0;
 }
 
-button, summary {
-  font-weight: bold;
-  cursor: pointer;
+button:disabled{
+  opacity:.5;
+  cursor:default;
 }
 
-button, input {
-  display: block;
-  width: 100%;
-  margin: 10px 0;
+small{font-weight:normal}
+
+details{margin:16px 0}
+
+.content{padding:12px 0}
+
+.card{
+  background:white;
+  padding:16px;
+  border-radius:18px;
+  border:1px solid #d5e5df;
+  margin:14px 0;
 }
 
-button:disabled {
-  opacity: 0.5;
-  cursor: default;
+.card h3{
+  font-size:20px;
+  line-height:1.5;
 }
 
-small {
-  font-weight: normal;
+.session{
+  display:inline-block;
+  background:#e1f2eb;
+  color:#176b56;
+  padding:6px 12px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:bold;
 }
 
-details {
-  margin: 16px 0;
+iframe{
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  border:none;
+  border-radius:12px;
+  background:#142e27;
 }
 
-.content {
-  padding: 12px 0;
+.link,.primary{
+  display:block;
+  background:#176b56;
+  color:white;
+  padding:13px;
+  text-align:center;
+  text-decoration:none;
+  border-radius:10px;
+  margin-top:12px;
 }
 
-.card {
-  background: white;
-  padding: 16px;
-  border-radius: 18px;
-  border: 1px solid #d5e5df;
-  margin: 14px 0;
+.pending{
+  color:#64748b;
+  font-size:14px;
 }
 
-.card h3 {
-  font-size: 20px;
-  line-height: 1.5;
+.count{
+  color:#176b56;
+  background:#e1f2eb;
+  padding:12px;
+  border-radius:10px;
+  font-size:14px;
 }
 
-.session {
-  display: inline-block;
-  background: #e1f2eb;
-  color: #176b56;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: bold;
+footer{
+  padding:30px;
+  text-align:center;
+  color:#64748b;
+  font-size:13px;
+  line-height:1.8;
 }
 
-iframe {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: none;
-  border-radius: 12px;
-  background: #142e27;
+.avatar{
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  object-fit:cover;
 }
 
-.link, .primary {
-  display: block;
-  background: #176b56;
-  color: white;
-  padding: 13px;
-  text-align: center;
-  text-decoration: none;
-  border-radius: 10px;
-  margin-top: 12px;
+.error{
+  color:#a12626;
+  overflow-wrap:anywhere;
 }
 
-.pending {
-  color: #64748b;
-  font-size: 13px;
+.warning{
+  background:#fff4d9;
+  color:#805a12;
+  padding:12px;
+  border-radius:10px;
+  font-size:14px;
 }
 
-.count {
-  color: #176b56;
-  background: #e1f2eb;
-  padding: 12px;
-  border-radius: 10px;
-  font-size: 14px;
+label{
+  display:block;
+  font-weight:600;
 }
 
-footer {
-  padding: 30px;
-  text-align: center;
-  color: #64748b;
-  font-size: 13px;
-  line-height: 1.8;
+.identity{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:16px 0;
+  overflow-wrap:anywhere;
 }
 
-.avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  object-fit: cover;
+#message{
+  font-weight:600;
 }
 
-.error {
-  color: #a12626;
-  overflow-wrap: anywhere;
+#message[data-status="approved"]{
+  color:#176b56;
 }
 
-label {
-  display: block;
-  font-weight: 600;
+#message[data-status="blocked"],
+#message[data-status="rejected"]{
+  color:#a12626;
 }
+
+#adminLink{
+  background:#124c40;
+}
+
 </style>
 </head>
 
@@ -177,15 +201,24 @@ label {
   <p>Học để hiểu. Hiểu để tiến xa.</p>
 </section>
 
-<!-- HỆ THỐNG TÀI KHOẢN -->
+<!-- TAI KHOAN -->
 
 <section class="card" id="account">
 
   <p id="message" role="status">
-    Đang kết nối...
+    Đang tải hệ thống...
+  </p>
+
+  <p id="slow" class="warning" hidden>
+    Kết nối đang mất nhiều thời gian hơn bình thường.
+    Bạn có thể tiếp tục chờ hoặc thử lại.
   </p>
 
   <p id="error" class="error" role="alert"></p>
+
+  <button id="retry" hidden>
+    ↻ Thử kết nối lại
+  </button>
 
   <button id="login" hidden>
     Đăng nhập bằng Google
@@ -193,14 +226,28 @@ label {
 
   <div id="profile" hidden>
 
-    <img
-      id="avatar"
-      class="avatar"
-      alt="Ảnh đại diện"
-      referrerpolicy="no-referrer"
-      hidden>
+    <div class="identity">
 
-    <p id="identity"></p>
+      <img
+        id="avatar"
+        class="avatar"
+        alt="Ảnh đại diện"
+        referrerpolicy="no-referrer"
+        hidden>
+
+      <p id="identity"></p>
+
+    </div>
+
+    <p id="roleNote" class="pending"></p>
+
+    <a
+      id="adminLink"
+      class="link"
+      href="./admin.html"
+      hidden>
+      🔐 Trung tâm quản trị giáo viên
+    </a>
 
     <form id="register" hidden>
 
@@ -218,7 +265,7 @@ label {
         id="class"
         required
         maxlength="40"
-        placeholder="Ví dụ: 12A1">
+        placeholder="Ví dụ: Nhóm 2">
 
       <p class="pending">
         Họ tên, lớp và đường dẫn ảnh Google
@@ -231,7 +278,6 @@ label {
           type="checkbox"
           required
           style="display:inline;width:auto">
-
         Đồng ý gửi thông tin để xét duyệt.
       </label>
 
@@ -242,7 +288,7 @@ label {
     </form>
 
     <button id="refresh" hidden>
-      Kiểm tra trạng thái duyệt
+      ↻ Kiểm tra trạng thái duyệt
     </button>
 
     <button id="logout">
@@ -253,7 +299,7 @@ label {
 
 </section>
 
-<!-- KHU VỰC HỌC TẬP -->
+<!-- KHU VUC HOC TAP -->
 
 <section id="learning" hidden>
 
@@ -290,67 +336,21 @@ label {
 <footer>
   Giáo viên: Cô Ngọc<br>
   Designed &amp; Developed by Nguyễn Hoàng Gia Bảo<br>
-  © 2026 · Version 0.3.0
+  © 2026 · Version 0.4.0
 </footer>
 
-<script type="module">
+<script>
 
 // =================================
-// KẾT NỐI FIREBASE
-// =================================
-
-import {
-  initializeApp
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
-import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-import {
-  getFirestore,
-  doc,
-  getDocFromServer,
-  setDoc,
-  onSnapshot
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCzIzuJFKIGBFNjHZ_A3U0j22QXNJuCQoI",
-  authDomain: "congocdayhoahoc.firebaseapp.com",
-  projectId: "congocdayhoahoc",
-  storageBucket: "congocdayhoahoc.firebasestorage.app",
-  messagingSenderId: "404800875714",
-  appId: "1:404800875714:web:038892685f6f1eeae39f5b"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const $ = id => document.getElementById(id);
-
-let unsubscribe = () => {};
-let generation = 0;
-let approved = false;
-
-// =================================
-// KHO VIDEO BÀI GIẢNG HOÁ HỌC 12
+// KHO VIDEO BAI GIANG
 // =================================
 
 const chuongTrinh = [
 
-  // CHƯƠNG 5
-
   {
-    chuong: 5,
-    ten: "Pin điện và điện phân",
-
-    videos: [
+    chuong:5,
+    ten:"Pin điện và điện phân",
+    videos:[
       "Rt9mzHUkSZU",
       "Zlye5rlrgxY",
       "Nq0B3WbZwFU",
@@ -359,13 +359,10 @@ const chuongTrinh = [
     ]
   },
 
-  // CHƯƠNG 6
-
   {
-    chuong: 6,
-    ten: "Đại cương về kim loại",
-
-    videos: [
+    chuong:6,
+    ten:"Đại cương về kim loại",
+    videos:[
       "fUMd-KW0S7k",
       "4bz8kvGVsuc",
       "aBdl_4_aoOA",
@@ -373,13 +370,10 @@ const chuongTrinh = [
     ]
   },
 
-  // CHƯƠNG 7
-
   {
-    chuong: 7,
-    ten: "Kim loại nhóm IA và IIA",
-
-    videos: [
+    chuong:7,
+    ten:"Kim loại nhóm IA và IIA",
+    videos:[
       "a9AscqfzVns",
       "10fhHVfWrEs"
     ]
@@ -387,303 +381,692 @@ const chuongTrinh = [
 
 ];
 
+const $ = id => document.getElementById(id);
+
+let approved = false;
+let timer = null;
+let stage = "";
+
 // =================================
-// KHÓA GIAO DIỆN HỌC TẬP
+// QUAN LY TRANG THAI KET NOI
 // =================================
 
-function lock() {
+function lock(){
+
   approved = false;
+
   $("learning").hidden = true;
   $("lop12").hidden = true;
+
   $("danhsachchuong").replaceChildren();
+
 }
 
-function error(e) {
+function message(text,status=""){
+
+  $("message").textContent = text;
+  $("message").dataset.status = status;
+
+}
+
+function finish(){
+
+  clearTimeout(timer);
+
+  timer = null;
+  stage = "";
+
+  $("slow").hidden = true;
+  $("retry").hidden = !$("error").textContent;
+
+}
+
+function waiting(text){
+
+  message(text);
+
+  if(stage === text) return;
+
+  finish();
+
+  stage = text;
+
+  timer = setTimeout(() => {
+
+    $("slow").hidden = false;
+    $("retry").hidden = false;
+
+  },15000);
+
+}
+
+function showError(e){
+
   $("error").textContent =
     "Không thể hoàn tất thao tác. " +
-    (e.code || e.message || "Vui lòng thử lại.");
+    (e?.code || e?.message || "Vui lòng thử lại.");
+
+  $("retry").hidden = false;
+
 }
 
-// =================================
-// KIỂM TRA TRẠNG THÁI HỌC SINH
-// =================================
+function clearError(){
 
-function render(snapshot) {
+  $("error").textContent = "";
+  $("retry").hidden = true;
 
-  $("register").hidden = true;
-  $("refresh").hidden = true;
-
-  if (!snapshot.exists()) {
-
-    lock();
-
-    $("message").textContent =
-      "Hoàn thiện hồ sơ học sinh";
-
-    $("register").hidden = false;
-
-    return;
-  }
-
-  const data = snapshot.data();
-
-  $("identity").textContent =
-    data.name + " · " + data.class;
-
-  if (data.status === "approved") {
-
-    $("message").textContent =
-      "✅ Đã duyệt";
-
-    approved = true;
-
-    $("learning").hidden = false;
-
-  } else {
-
-    lock();
-
-    $("message").textContent =
-      "⏳ Chờ duyệt";
-
-    $("refresh").hidden = false;
-
-  }
 }
 
-// =================================
-// ĐĂNG NHẬP GOOGLE
-// =================================
-
-$("login").onclick = async () => {
-
-  $("error").textContent = "";
-  $("login").disabled = true;
-
-  try {
-
-    await signInWithPopup(
-      auth,
-      new GoogleAuthProvider()
-    );
-
-  } catch (e) {
-
-    error(e);
-
-  } finally {
-
-    $("login").disabled = false;
-
-  }
-};
+$("retry").onclick = () => location.reload();
 
 // =================================
-// ĐĂNG XUẤT
+// KHOI TAO FIREBASE
 // =================================
 
-$("logout").onclick = async () => {
+async function start(){
 
-  try {
-    await signOut(auth);
-  } catch (e) {
-    error(e);
-  }
+  waiting("Đang tải hệ thống...");
 
-};
+  try{
 
-// =================================
-// THEO DÕI TÀI KHOẢN
-// =================================
+    const [appSDK,authSDK,dbSDK] =
+      await Promise.all([
 
-onAuthStateChanged(auth, user => {
+        import(
+          "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"
+        ),
 
-  const g = ++generation;
+        import(
+          "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js"
+        ),
 
-  unsubscribe();
+        import(
+          "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js"
+        )
 
-  lock();
+      ]);
 
-  $("error").textContent = "";
-  $("register").hidden = true;
-  $("refresh").hidden = true;
+    const firebaseConfig = {
+      apiKey:"AIzaSyCzIzuJFKIGBFNjHZ_A3U0j22QXNJuCQoI",
+      authDomain:"congocdayhoahoc.firebaseapp.com",
+      projectId:"congocdayhoahoc",
+      storageBucket:"congocdayhoahoc.firebasestorage.app",
+      messagingSenderId:"404800875714",
+      appId:"1:404800875714:web:038892685f6f1eeae39f5b"
+    };
 
-  $("login").hidden = !!user;
-  $("profile").hidden = !user;
+    const app =
+      appSDK.initializeApp(firebaseConfig);
 
-  $("avatar").hidden = true;
-  $("avatar").removeAttribute("src");
+    const auth =
+      authSDK.getAuth(app);
 
-  if (!user) {
+    const db =
+      dbSDK.getFirestore(app);
 
-    $("message").textContent =
-      "Đăng nhập để học cùng cô Ngọc";
+    let stopStudent = () => {};
+    let stopAdmin = () => {};
 
-    return;
-  }
+    let generation = 0;
+    let student = undefined;
+    let role = "checking";
+    let profileError = false;
+    let saving = false;
+    let signingOut = false;
 
-  $("identity").textContent =
-    user.displayName || "Học sinh";
+    function current(g,uid){
 
-  $("name").value = user.displayName || "";
-  $("class").value = "";
-  $("consent").checked = false;
+      return generation === g &&
+        auth.currentUser?.uid === uid;
 
-  if (user.photoURL?.startsWith("https://")) {
+    }
 
-    $("avatar").src = user.photoURL;
-    $("avatar").hidden = false;
+    function unlock(){
 
-  }
+      approved = true;
+      $("learning").hidden = false;
 
-  $("message").textContent =
-    "Đang kiểm tra hồ sơ...";
+    }
 
-  unsubscribe = onSnapshot(
+    // =================================
+    // HIEN THI TRANG THAI TAI KHOAN
+    // =================================
 
-    doc(db, "students", user.uid),
+    function render(){
 
-    { includeMetadataChanges: true },
+      const user = auth.currentUser;
 
-    snapshot => {
+      $("register").hidden = true;
+      $("refresh").hidden = true;
+      $("adminLink").hidden = true;
 
-      if (g !== generation) return;
+      if(!user || signingOut){
 
-      if (
-        snapshot.metadata.fromCache ||
-        snapshot.metadata.hasPendingWrites
-      ) {
+        lock();
+        return;
+
+      }
+
+      $("identity").textContent =
+        student && typeof student === "object"
+          ? student.name + " · " + student.class
+          : user.displayName || "Tài khoản Google";
+
+      if(role === "admin"){
+
+        finish();
+
+        message(
+          "✅ Tài khoản giáo viên",
+          "approved"
+        );
+
+        $("adminLink").hidden = false;
+
+        unlock();
+
+        return;
+
+      }
+
+      if(profileError){
+
+        lock();
+        finish();
+
+        message("Không đọc được hồ sơ");
+
+        $("refresh").hidden = false;
+
+        return;
+
+      }
+
+      if(saving){
 
         lock();
 
-        $("message").textContent =
-          "Đang xác nhận hồ sơ...";
+        waiting("Đang gửi hồ sơ đăng ký...");
 
         return;
+
       }
 
-      render(snapshot);
+      if(student === undefined){
 
-    },
+        lock();
 
-    e => {
+        waiting("Đang kiểm tra hồ sơ...");
 
-      if (g !== generation) return;
+        return;
+
+      }
+
+      if(student === null){
+
+        lock();
+
+        if(role === "checking"){
+
+          waiting("Đang kiểm tra quyền tài khoản...");
+
+          return;
+
+        }
+
+        finish();
+
+        message("Hoàn thiện hồ sơ học sinh");
+
+        $("register").hidden = false;
+
+        return;
+
+      }
+
+      finish();
+
+      switch(student.status){
+
+        case "approved":
+
+          message("✅ Đã duyệt","approved");
+
+          unlock();
+
+          break;
+
+        case "pending":
+
+          lock();
+
+          message("⏳ Chờ duyệt","pending");
+
+          $("refresh").hidden = false;
+
+          break;
+
+        case "rejected":
+
+          lock();
+
+          message("❌ Hồ sơ bị từ chối","rejected");
+
+          $("refresh").hidden = false;
+
+          break;
+
+        case "blocked":
+
+          lock();
+
+          message(
+            "🔒 Quyền học tập đã bị khóa",
+            "blocked"
+          );
+
+          $("refresh").hidden = false;
+
+          break;
+
+        default:
+
+          lock();
+
+          message("Trạng thái hồ sơ không hợp lệ");
+
+          $("refresh").hidden = false;
+
+      }
+
+    }
+
+    // =================================
+    // THEO DOI DU LIEU FIRESTORE
+    // =================================
+
+    function connect(user){
+
+      const g = ++generation;
+
+      stopStudent();
+      stopAdmin();
+
+      stopStudent = () => {};
+      stopAdmin = () => {};
+
+      student = undefined;
+      role = "checking";
+      profileError = false;
+      saving = false;
+      signingOut = false;
+
+      lock();
+      finish();
+      clearError();
+
+      $("register").hidden = true;
+      $("refresh").hidden = true;
+      $("adminLink").hidden = true;
+
+      $("roleNote").textContent = "";
+
+      $("login").hidden = !!user;
+      $("profile").hidden = !user;
+
+      $("avatar").hidden = true;
+      $("avatar").removeAttribute("src");
+
+      $("register")
+        .querySelector("button").disabled = false;
+
+      if(!user){
+
+        message("Đăng nhập để học cùng cô Ngọc");
+
+        return;
+
+      }
+
+      $("identity").textContent =
+        user.displayName || "Tài khoản Google";
+
+      $("name").value = user.displayName || "";
+      $("class").value = "";
+      $("consent").checked = false;
+
+      if(user.photoURL?.startsWith("https://")){
+
+        $("avatar").src = user.photoURL;
+        $("avatar").hidden = false;
+
+      }
+
+      waiting("Đang kiểm tra hồ sơ...");
+
+      // XAC MINH QUYEN GIAO VIEN
+
+      stopAdmin = dbSDK.onSnapshot(
+
+        dbSDK.doc(db,"admins",user.uid),
+
+        {includeMetadataChanges:true},
+
+        snap => {
+
+          if(!current(g,user.uid)) return;
+
+          if(
+            snap.metadata.fromCache ||
+            snap.metadata.hasPendingWrites
+          ){
+
+            role = "checking";
+
+          }else{
+
+            role = snap.exists()
+              ? "admin"
+              : "student";
+
+            $("roleNote").textContent = "";
+
+          }
+
+          render();
+
+        },
+
+        e => {
+
+          if(!current(g,user.uid)) return;
+
+          role = "error";
+
+          $("roleNote").textContent =
+            "Chưa xác minh được quyền giáo viên.";
+
+          render();
+
+        }
+
+      );
+
+      // XAC MINH HO SO HOC SINH
+
+      stopStudent = dbSDK.onSnapshot(
+
+        dbSDK.doc(db,"students",user.uid),
+
+        {includeMetadataChanges:true},
+
+        snap => {
+
+          if(!current(g,user.uid)) return;
+
+          profileError = false;
+
+          if(
+            snap.metadata.fromCache ||
+            snap.metadata.hasPendingWrites
+          ){
+
+            student = undefined;
+
+          }else{
+
+            student = snap.exists()
+              ? snap.data()
+              : null;
+
+          }
+
+          render();
+
+        },
+
+        e => {
+
+          if(!current(g,user.uid)) return;
+
+          student = undefined;
+          profileError = true;
+
+          render();
+
+          showError(e);
+
+        }
+
+      );
+
+    }
+
+    // =================================
+    // DANG NHAP GOOGLE
+    // =================================
+
+    $("login").onclick = async () => {
+
+      clearError();
+
+      $("login").disabled = true;
+
+      try{
+
+        await authSDK.signInWithPopup(
+
+          auth,
+
+          new authSDK.GoogleAuthProvider()
+
+        );
+
+      }catch(e){
+
+        showError(e);
+
+      }finally{
+
+        $("login").disabled = false;
+
+      }
+
+    };
+
+    // =================================
+    // DANG XUAT
+    // =================================
+
+    $("logout").onclick = async () => {
+
+      signingOut = true;
 
       lock();
 
-      $("message").textContent =
-        "Không đọc được hồ sơ";
+      $("adminLink").hidden = true;
+      $("register").hidden = true;
 
-      error(e);
+      $("logout").disabled = true;
 
-      $("refresh").hidden = false;
+      try{
 
-    }
+        await authSDK.signOut(auth);
 
-  );
+      }catch(e){
 
-});
+        signingOut = false;
 
-// =================================
-// ĐĂNG KÝ HỒ SƠ HỌC SINH
-// =================================
+        render();
 
-$("register").onsubmit = async e => {
+        showError(e);
 
-  e.preventDefault();
+      }finally{
 
-  const user = auth.currentUser;
+        $("logout").disabled = false;
 
-  if (!user) return;
+      }
 
-  const name = $("name").value.trim();
-  const className = $("class").value.trim();
+    };
 
-  if (!name || !className) return;
+    // =================================
+    // DANG KY HOC SINH
+    // =================================
 
-  const btn = e.target.querySelector("button");
+    $("register").onsubmit = async e => {
 
-  btn.disabled = true;
+      e.preventDefault();
 
-  try {
+      const user = auth.currentUser;
+      const g = generation;
 
-    await setDoc(
+      if(
+        !user ||
+        student !== null ||
+        role === "admin" ||
+        signingOut ||
+        saving
+      ) return;
 
-      doc(db, "students", user.uid),
+      const name = $("name").value.trim();
+      const className = $("class").value.trim();
 
-      {
-        name: name,
-        class: className,
-        photo: user.photoURL || "",
-        status: "pending"
+      if(
+        !name ||
+        !className ||
+        !$("consent").checked
+      ) return;
+
+      const btn = e.target.querySelector("button");
+
+      btn.disabled = true;
+
+      saving = true;
+
+      clearError();
+
+      render();
+
+      try{
+
+        await dbSDK.setDoc(
+
+          dbSDK.doc(db,"students",user.uid),
+
+          {
+            name:name,
+            class:className,
+            photo:user.photoURL || "",
+            status:"pending"
+          }
+
+        );
+
+      }catch(e){
+
+        if(current(g,user.uid)){
+
+          showError(e);
+
+        }
+
+      }finally{
+
+        if(current(g,user.uid)){
+
+          saving = false;
+          btn.disabled = false;
+
+          render();
+
+        }
+
+      }
+
+    };
+
+    // =================================
+    // KIEM TRA LAI HO SO
+    // =================================
+
+    $("refresh").onclick = () => {
+
+      if(auth.currentUser && !signingOut){
+
+        connect(auth.currentUser);
+
+      }
+
+    };
+
+    waiting("Đang xác minh đăng nhập...");
+
+    authSDK.onAuthStateChanged(
+
+      auth,
+
+      connect,
+
+      e => {
+
+        generation++;
+
+        stopStudent();
+        stopAdmin();
+
+        lock();
+        finish();
+
+        $("profile").hidden = true;
+        $("login").hidden = true;
+
+        message("Không xác minh được đăng nhập");
+
+        showError(e);
+
       }
 
     );
 
-  } catch (e) {
+  }catch(e){
 
-    error(e);
+    lock();
+    finish();
 
-  } finally {
+    message("Không thể kết nối hệ thống");
 
-    btn.disabled = false;
-
-  }
-
-};
-
-// =================================
-// KIỂM TRA LẠI TRẠNG THÁI DUYỆT
-// =================================
-
-$("refresh").onclick = async () => {
-
-  const user = auth.currentUser;
-  const g = generation;
-
-  if (!user) return;
-
-  try {
-
-    const snapshot = await getDocFromServer(
-      doc(db, "students", user.uid)
-    );
-
-    if (g === generation) {
-      render(snapshot);
-    }
-
-  } catch (e) {
-
-    error(e);
+    showError(e);
 
   }
 
-};
+}
 
 // =================================
-// MỞ CHƯƠNG TRÌNH HOÁ HỌC 12
+// CHUONG TRINH HOA HOC 12
 // =================================
 
 $("open12").onclick = () => {
 
-  if (!approved) return;
+  if(!approved) return;
 
   const lop = $("lop12");
 
   lop.hidden = !lop.hidden;
 
-  if (lop.hidden) {
+  if(lop.hidden){
 
     $("danhsachchuong").replaceChildren();
 
     return;
+
   }
 
   const tongVideo = chuongTrinh.reduce(
-    (tong, ch) => tong + ch.videos.length,
+
+    (tong,ch) => tong + ch.videos.length,
+
     0
+
   );
 
   $("tongvideo").textContent =
@@ -692,71 +1075,73 @@ $("open12").onclick = () => {
     " video bài giảng";
 
   $("danhsachchuong").innerHTML =
-  chuongTrinh.map(ch => `
+    chuongTrinh.map(ch => `
 
-  <details>
+    <details>
 
-    <summary>
-      Chương ${ch.chuong}. ${ch.ten}
-      <br>
-      <small>${ch.videos.length} buổi học</small>
-    </summary>
+      <summary>
+        Chương ${ch.chuong}. ${ch.ten}
+        <br>
+        <small>${ch.videos.length} buổi học</small>
+      </summary>
 
-    <div class="content">
+      <div class="content">
 
-      ${ch.videos.map((id, index) => `
+        ${ch.videos.map((id,index) => `
+
+          <div class="card">
+
+            <span class="session">
+              VIDEO BÀI GIẢNG
+            </span>
+
+            <h3>▶️ Buổi ${index+1}</h3>
+
+            <p>Giáo viên: Cô Ngọc</p>
+
+            <iframe
+              loading="lazy"
+              src="https://www.youtube-nocookie.com/embed/${id}"
+              title="Hoá 12 - Chương ${ch.chuong} - Buổi ${index+1}"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+
+            <a class="link"
+              href="https://www.youtube.com/watch?v=${id}"
+              target="_blank"
+              rel="noopener noreferrer">
+              Xem trên YouTube
+            </a>
+
+          </div>
+
+        `).join("")}
 
         <div class="card">
-
-          <span class="session">
-            VIDEO BÀI GIẢNG
-          </span>
-
-          <h3>▶️ Buổi ${index + 1}</h3>
-
-          <p>Giáo viên: Cô Ngọc</p>
-
-          <iframe
-            loading="lazy"
-            src="https://www.youtube-nocookie.com/embed/${id}"
-            title="Hoá 12 - Chương ${ch.chuong} - Buổi ${index + 1}"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-
-          <a class="link"
-            href="https://www.youtube.com/watch?v=${id}"
-            target="_blank"
-            rel="noopener noreferrer">
-            Xem trên YouTube
-          </a>
-
+          <h3>📚 Tài liệu lý thuyết</h3>
+          <p class="pending">Đang cập nhật</p>
         </div>
 
-      `).join("")}
+        <div class="card">
+          <h3>📝 Bài tập luyện tập</h3>
+          <p class="pending">Đang cập nhật</p>
+        </div>
 
-      <div class="card">
-        <h3>📚 Tài liệu lý thuyết</h3>
-        <p class="pending">Đang cập nhật</p>
       </div>
 
-      <div class="card">
-        <h3>📝 Bài tập luyện tập</h3>
-        <p class="pending">Đang cập nhật</p>
-      </div>
+    </details>
 
-    </div>
-
-  </details>
-
-  `).join("");
+    `).join("");
 
   lop.scrollIntoView({
-    behavior: "smooth"
+    behavior:"smooth"
   });
 
 };
+
+start();
 
 </script>
 
